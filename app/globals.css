@@ -1,26 +1,484 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary palette */
+  --navy-900: #070e17;
+  --navy-800: #0b1c2d;
+  --navy-700: #0f2a43;
+  --navy-600: #153a5a;
+  --navy-500: #1f4e73;
+  --navy-400: #2a6a9a;
+
+  /* Accent colors */
+  --cyan-400: #00c9db;
+  --cyan-300: #3ddbeb;
+  --cyan-200: #7aeaf3;
+  --teal-500: #14b8a6;
+  --green-400: #34d399;
+  --amber-400: #fbbf24;
+  --pink-400: #c06878;
+  --pink-500: #a85c6c;
+  --mauve: #b47585;
+
+  /* Neutral */
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(180deg, #e8eaf6 0%, #f5f5ff 40%, #ffffff 100%);
+  --gradient-dark: linear-gradient(135deg, #0b1c2d 0%, #1a3a5c 50%, #2a4a6a 100%);
+  --gradient-dark-alt: linear-gradient(160deg, #0b1c2d 0%, #15304d 40%, #1f4e73 100%);
+  --gradient-cta: linear-gradient(135deg, #b47585 0%, #a85c6c 50%, #9a4f5f 100%);
+  --gradient-card: linear-gradient(135deg, rgba(30, 58, 90, 0.6) 0%, rgba(42, 72, 100, 0.4) 100%);
+  --gradient-btn: linear-gradient(135deg, #0b1c2d 0%, #1f4e73 100%);
+
+  /* Glass */
+  --glass-bg: rgba(30, 60, 95, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+
+  /* Spacing */
+  --section-padding: 80px 0;
+  --container-width: 1200px;
+  --container-padding: 0 24px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 50px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary);
+  color: var(--gray-800);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+.section {
+  padding: var(--section-padding);
+}
+
+/* ============================================
+   SIDE-BY-SIDE ROW LAYOUT
+   ============================================ */
+.side-by-side-section {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.side-by-side-section>* {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .side-by-side-section {
+    flex-direction: column;
+  }
+}
+
+
+.section--dark {
+  background: var(--gradient-dark);
+  color: var(--white);
+}
+
+.section--dark-alt {
+  background: var(--gradient-dark-alt);
+  color: var(--white);
+}
+
+.section--light {
+  background: var(--gray-50);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-heading__subtitle {
+  font-size: clamp(14px, 1.5vw, 17px);
+  color: var(--gray-400);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section--dark .section-heading__subtitle,
+.section--dark-alt .section-heading__subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   GLASSMORPHISM CARD
+   ============================================ */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ============================================
+   ICON BADGE
+   ============================================ */
+.icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--cyan-400), var(--navy-500));
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(0, 201, 219, 0.25);
+}
+
+.icon-badge--dark {
+  background: var(--navy-800);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--gradient-btn);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(11, 28, 45, 0.3);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(11, 28, 45, 0.4);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--navy-800);
+  border: 2px solid var(--navy-800);
+}
+
+.btn--outline:hover {
+  background: var(--navy-800);
+  color: var(--white);
+}
+
+.btn--white {
+  background: var(--white);
+  color: var(--navy-800);
+  font-weight: 700;
+}
+
+.btn--white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+.btn--glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+}
+
+.btn--glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================
+   FEATURE LIST (checkmark bullets)
+   ============================================ */
+.feature-list {
+  margin-top: 16px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.feature-list li::before {
+  content: '✓';
+  color: var(--green-400);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.stagger-children>* {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stagger-children.visible>*:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.stagger-children.visible>*:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.stagger-children.visible>*:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+.stagger-children.visible>*:nth-child(4) {
+  transition-delay: 0.2s;
+}
+
+.stagger-children.visible>*:nth-child(5) {
+  transition-delay: 0.25s;
+}
+
+.stagger-children.visible>*:nth-child(6) {
+  transition-delay: 0.3s;
+}
+
+.stagger-children.visible>* {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   GRID LAYOUTS
+   ============================================ */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ============================================
+   SCROLL-TO-TOP BUTTON
+   ============================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cyan-400);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 16px rgba(0, 201, 219, 0.35);
+  transition: all var(--transition-base);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(0, 201, 219, 0.5);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 48px 0;
+  }
+
+  .grid-3,
+  .grid-2x3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
 }
