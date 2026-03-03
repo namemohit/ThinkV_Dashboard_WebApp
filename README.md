@@ -20,6 +20,8 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+> ⚠️ **Node.js requirement:** Next.js 16+ requires **Node.js >= 20.9.0**. A pre‑install script in this repo will abort if a lower version is detected.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
